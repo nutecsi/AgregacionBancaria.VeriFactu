@@ -39,6 +39,7 @@
 
 using System;
 using System.Collections.Generic;
+using VeriFactu.Common;
 using System.Text.RegularExpressions;
 using VeriFactu.Business.Validation.NIF;
 using VeriFactu.Config;
@@ -152,7 +153,9 @@ namespace VeriFactu.Business.Validation.Validators
                 // casos excepcionales y puntuales que pudieran darse a finales de año y comienzo del siguiente).
                 var fechaFinVeriFactuYear = Convert.ToInt32(cabecera.RemisionVoluntaria.FechaFinVeriFactu.Substring(6, 4));
 
-                if (fechaFinVeriFactuYear > DateTime.Now.Year || fechaFinVeriFactuYear < DateTime.Now.Year - 1)
+                var aeatYear = AeatClock.Today.Year;
+
+                if (fechaFinVeriFactuYear > aeatYear || fechaFinVeriFactuYear < aeatYear - 1)
                     result.Add("[3.1.1-3.1] Error en el bloque Cabecera: El año de la fecha FechaFinVeriFactu deberá ser igual" +
                         " al año de la fecha del sistema de la AEAT, o al año anterior.");
 

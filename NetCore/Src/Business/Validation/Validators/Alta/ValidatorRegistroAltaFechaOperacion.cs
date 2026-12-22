@@ -39,6 +39,7 @@
 
 using System;
 using System.Collections.Generic;
+using VeriFactu.Common;
 using VeriFactu.Xml.Factu.Alta;
 using VeriFactu.Xml.Soap;
 
@@ -89,12 +90,12 @@ namespace VeriFactu.Business.Validation.Validators.Alta
             {
 
                 // La FechaOperacion no debe ser inferior a la fecha actual menos veinte años y no debe ser superior al año siguiente de la fecha actual.
-                if (DateTime.Now.AddYears(-20).CompareTo(_FechaOperacion) > 0)
+                if (AeatClock.Today.AddYears(-20).CompareTo(_FechaOperacion) > 0)
                     result.Add($"[3.1.3-7.0] Error en el bloque RegistroAlta ({_RegistroAlta}):" +
                         $" La FechaOperacion ({_FechaOperacion:yyyy-MM-dd}) no debe ser inferior a la fecha actual menos veinte años.");
 
-                var yearOperacion = (_FechaOperacion ?? DateTime.Now).Year;
-                var maxYear = DateTime.Now.Year + 1;
+                var yearOperacion = (_FechaOperacion ?? AeatClock.Today).Year;
+                var maxYear = AeatClock.Today.Year + 1;
 
                 if (yearOperacion > maxYear)
                     result.Add($"[3.1.3-7.1] Error en el bloque RegistroAlta ({_RegistroAlta}):" +
