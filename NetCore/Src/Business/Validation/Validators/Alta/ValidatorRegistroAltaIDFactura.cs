@@ -39,6 +39,7 @@
 
 using System;
 using System.Collections.Generic;
+using VeriFactu.Common;
 using System.Text.RegularExpressions;
 using VeriFactu.Xml.Factu;
 using VeriFactu.Xml.Factu.Alta;
@@ -99,7 +100,7 @@ namespace VeriFactu.Business.Validation.Validators.Alta
                     result.Add($"Error en el bloque RegistroAlta ({_RegistroAlta}): El NIF del campo IDEmisorFactura debe ser el mismo que el del campo NIF de la agrupación ObligadoEmision del bloque Cabecera.");
 
                 // La FechaExpedicionFactura no podrá ser superior a la fecha actual.
-                var now = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day);
+                var now = AeatClock.Today;
 
                 if (_FechaExpedicion.CompareTo(now) > 0)
                     result.Add($"Error en el bloque RegistroAlta ({_RegistroAlta}):" +
